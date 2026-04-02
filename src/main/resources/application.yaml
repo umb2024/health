@@ -1,0 +1,46 @@
+spring:
+    application:
+        name: actuator
+
+management:
+    endpoints:
+        web:
+            exposure:
+                # Expose health, info, and metrics endpoints
+                include: health, info
+            base-path: /actuator
+    endpoint:
+        health:
+            # Show full health details
+            show-details: always
+            # Show all health components
+            show-components: always
+            probes:
+                enabled: true
+            # Enable health groups
+            group:
+                liveness:
+                    include: livenessState
+                readiness:
+                    include: readinessState
+    health:
+        # Enable default health indicators
+        defaults:
+            enabled: true
+        # Configure specific indicators
+        db:
+            enabled: true
+        redis:
+            enabled: true
+        diskspace:
+            enabled: true
+            threshold: 10MB
+    info:
+        env:
+            enabled: true
+
+info:
+    app:
+        "nome-applicazione": CDC
+        "team-di-riferimento": email team
+        "referente-applicazione": email referente
